@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           audioreach-dkms
-Version:        1.1.2
-Release:        2%{?dist}
+Version:        1.1.4
+Release:        1%{?dist}
 Summary:        AudioReach out-of-tree Linux kernel drivers
 
 License:        GPL-2.0-only
@@ -110,6 +110,13 @@ dkms remove %{name}/%{version} --all --rpm_safe_upgrade || true
 %{_includedir}/dsp/msm_audio_mem.h
 
 %changelog
+* Fri Dec 11 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 1.1.4-1
+- Update to 1.1.4
+- Add Maili sound card and Talos Lyra audio support
+- Add the qaif link names for codec dma rx0/tx3
+- Fix the Tertiary MI2S backend link name, the q6apm_audio_pkt command response wakeup and Nord TDM capture noise
+- Decouple the audio heap registration from the VMID assignment and complete APM_CMD_CLOSE_ALL on its response
+
 * Fri Oct 30 2026 Karthik S <karthik.s@oss.qualcomm.com> - 1.1.2-2
 - Add udev permissions for the msm_audio_mem_cma device and the
   qcom,audio-ml DMA heap to allow audio service in the audio group
